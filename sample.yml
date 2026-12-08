@@ -1,0 +1,14 @@
+---
+ - name: to test command module
+   hosts: all
+   become: yes
+
+   tasks:
+     - name: hostname command 
+       command: uptime
+       register: command_output
+       changed_when: false
+
+     - name: display command output
+       debug:
+         var: command_output
